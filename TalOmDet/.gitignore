@@ -1,0 +1,16 @@
+# .NET build files
+bin/
+obj/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip

@@ -28,3 +28,4 @@ C:\Users\hhw31\OneDrive\Skrivebord\HudayfaBachelor\TalOmDet\obj\Debug\net10.0\re
 C:\Users\hhw31\OneDrive\Skrivebord\HudayfaBachelor\TalOmDet\obj\Debug\net10.0\TalOmDet.pdb
 C:\Users\hhw31\OneDrive\Skrivebord\HudayfaBachelor\TalOmDet\obj\Debug\net10.0\TalOmDet.genruntimeconfig.cache
 C:\Users\hhw31\OneDrive\Skrivebord\HudayfaBachelor\TalOmDet\obj\Debug\net10.0\ref\TalOmDet.dll
+C:\Users\hhw31\OneDrive\Skrivebord\HudayfaBachelor\TalOmDet\obj\Debug\net10.0\TalOmDet.sourcelink.json

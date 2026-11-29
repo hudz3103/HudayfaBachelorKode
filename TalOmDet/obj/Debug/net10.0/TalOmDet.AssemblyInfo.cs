@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TalOmDet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3de4e962dc33a62dc96635a27a81f9a6278be77d")]
 [assembly: System.Reflection.AssemblyProductAttribute("TalOmDet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TalOmDet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
