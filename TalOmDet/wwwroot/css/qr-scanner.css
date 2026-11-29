@@ -1,0 +1,50 @@
+/* ========================================
+   QR CAMERA SCANNER
+   ======================================== */
+
+.scanner-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 28px 0;
+  padding: 16px;
+  background: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+#qr-reader {
+  width: 100%;
+  overflow: hidden;
+  background: #1c1814;
+  border-radius: 12px;
+}
+
+#qr-reader video {
+  display: block;
+  width: 100% !important;
+  border-radius: 12px;
+}
+
+#camera-status {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+#start-camera,
+#stop-camera {
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.scanner-panel [hidden] {
+  display: none !important;
+}
+
+#qr-code {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
