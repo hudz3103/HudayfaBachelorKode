@@ -16,7 +16,6 @@
 
                 <div class="welcome-hero">
                     <img src="/images/welcome.png" alt="" />
-
                     <div class="welcome-gradient"></div>
 
                     <span class="museum-label">
@@ -28,7 +27,6 @@
 
                     <div>
                         <h1>Tal Om Det</h1>
-
                         <div class="welcome-divider"></div>
 
                         <p class="welcome-subtitle">
@@ -41,12 +39,10 @@
                             <span>◎</span>
                             Find kunstværker ved hjælp af QR-koder
                         </li>
-
                         <li>
                             <span>◈</span>
                             Vælg temaer og besvar refleksive spørgsmål
                         </li>
-
                         <li>
                             <span>◇</span>
                             Lad samtalen føre jer et nyt sted hen
@@ -75,60 +71,139 @@
 
         case "setup":
 
-            <h1>Hvem spiller?</h1>
+            <section class="setup-screen">
 
-            <p>
-                Vælg antal spillere, og skriv et navn eller kaldenavn.
-            </p>
+                <div class="setup-content">
 
-            @if (Model.Error is not null)
-            {
-                <p role="alert">@Model.Error</p>
-            }
+                    <h1>Hvem spiller?</h1>
 
-            <label for="count">Antal spillere</label>
+                    <p class="setup-subtitle">
+                        Indtast navnene på de to spillere.
+                    </p>
 
-            <select name="count" id="count">
+                    @if (Model.Error is not null)
+                    {
+                        <p class="validation-error" role="alert">
+                            @Model.Error
+                        </p>
+                    }
 
-                @for (var i = 1; i <= 4; i++)
-                {
-                    <option value="@i"
-                            selected="@(i == (Model.Names.Length == 0 ? 2 : Model.Names.Length))">
-                        @i
-                    </option>
-                }
+                    <input type="hidden" name="count" value="2" />
 
-            </select>
+                    <div class="player-count">
 
-            <div id="players">
+                        <div class="player-count-header">
+                            <span>Antal spillere</span>
+                            <strong>2</strong>
+                        </div>
 
-                @for (var i = 0; i < 4; i++)
-                {
-                    <label>
-                        Spiller @(i + 1)
+                        <div class="player-track" aria-hidden="true">
 
-                        <input name="players"
-                               maxlength="30"
-                               value="@Model.Names.ElementAtOrDefault(i)" />
+                            <div class="player-track-line"></div>
+                            <div class="player-track-filled"></div>
+
+                            <div class="player-track-points">
+                                <span class="completed"></span>
+                                <span class="selected"></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                        </div>
+
+                        <div class="player-track-numbers" aria-hidden="true">
+                            <span class="completed">1</span>
+                            <span class="selected">2</span>
+                            <span>3</span>
+                            <span>4</span>
+                        </div>
+
+                    </div>
+
+                    <div class="player-inputs">
+
+                        <div class="player-input-group">
+
+                            <label for="player-a">
+                                Spiller A
+                            </label>
+
+                            <input id="player-a"
+                                   name="players"
+                                   type="text"
+                                   placeholder="Navn"
+                                   maxlength="30"
+                                   autocomplete="off"
+                                   value="@Model.Names.ElementAtOrDefault(0)"
+                                   required />
+
+                        </div>
+
+                        <div class="player-input-group">
+
+                            <label for="player-b">
+                                Spiller B
+                            </label>
+
+                            <input id="player-b"
+                                   name="players"
+                                   type="text"
+                                   placeholder="Navn"
+                                   maxlength="30"
+                                   autocomplete="off"
+                                   value="@Model.Names.ElementAtOrDefault(1)"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+                    <label class="children-card" for="has-children">
+
+                        <input id="has-children"
+                               type="checkbox"
+                               name="hasChildren"
+                               value="true"
+                               checked="@state.HasChildren" />
+
+                        <div>
+                            <span class="children-title">
+                                Er der børn i gruppen?
+                            </span>
+
+                            <span class="children-description">
+                                Spørgsmålene tilpasses, så de er lettere at forstå.
+                            </span>
+                        </div>
+
                     </label>
-                }
 
-            </div>
+                </div>
 
-            <div class="actions">
+                <div class="setup-navigation">
 
-                <button class="secondary"
-                        name="move"
-                        value="back"
-                        formnovalidate>
-                    Forrige
-                </button>
+                    <button class="secondary"
+                            name="move"
+                            value="back"
+                            formnovalidate>
+                        ← Forrige
+                    </button>
 
-                <button name="move" value="start">
-                    Næste →
-                </button>
+                    <div class="progress-dots" aria-hidden="true">
+                        <span class="completed"></span>
+                        <span class="active"></span>
+                        <span></span>
+                    </div>
 
-            </div>
+                    <button id="setup-next"
+                            name="move"
+                            value="start">
+                        Næste →
+                    </button>
+
+                </div>
+
+            </section>
 
             break;
 
@@ -143,7 +218,6 @@
             </h1>
 
             <p class="lead">@work.Name</p>
-
             <p>@work.Directions</p>
 
             <div class="actions">
@@ -230,7 +304,6 @@
                         value="@i">
 
                     <strong>@work.Themes[i].Name</strong>
-
                     <span>@work.Themes[i].Description</span>
 
                 </button>
@@ -282,11 +355,9 @@
                 </button>
 
                 <button name="move" value="next">
-
                     @(shared && state.Station == IndexModel.Works.Length - 1
                         ? "Afslut"
                         : "Videre →")
-
                 </button>
 
             </div>
@@ -339,29 +410,25 @@
 
     <script>
 
-        const count = document.querySelector('#count');
+        const playerA = document.querySelector('#player-a');
+        const playerB = document.querySelector('#player-b');
+        const nextButton = document.querySelector('#setup-next');
 
-        if (count) {
+        if (playerA && playerB && nextButton) {
 
-            const fields = document.querySelectorAll('#players input');
+            function validatePlayers() {
 
-            function updateFields() {
+                const validA = playerA.value.trim().length > 0;
+                const validB = playerB.value.trim().length > 0;
 
-                fields.forEach((field, index) => {
-
-                    const active = index < Number(count.value);
-
-                    field.closest('label').hidden = !active;
-                    field.required = active;
-                    field.disabled = !active;
-
-                });
+                nextButton.disabled = !(validA && validB);
 
             }
 
-            count.addEventListener('change', updateFields);
+            playerA.addEventListener('input', validatePlayers);
+            playerB.addEventListener('input', validatePlayers);
 
-            updateFields();
+            validatePlayers();
 
         }
 
