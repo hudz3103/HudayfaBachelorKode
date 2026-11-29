@@ -124,9 +124,7 @@
 
                         <div class="player-input-group">
 
-                            <label for="player-a">
-                                Spiller A
-                            </label>
+                            <label for="player-a">Spiller A</label>
 
                             <input id="player-a"
                                    name="players"
@@ -141,9 +139,7 @@
 
                         <div class="player-input-group">
 
-                            <label for="player-b">
-                                Spiller B
-                            </label>
+                            <label for="player-b">Spiller B</label>
 
                             <input id="player-b"
                                    name="players"
@@ -209,81 +205,232 @@
 
         case "guide":
 
-            <p class="eyebrow">
-                Station @(state.Station + 1) af @IndexModel.Works.Length
-            </p>
+            <section class="guide-screen">
 
-            <h1>
-                @(state.Station == 0 ? "Første værk" : "Andet værk")
-            </h1>
+                <div>
 
-            <p class="lead">@work.Name</p>
-            <p>@work.Directions</p>
+                    <p class="eyebrow">
+                        Find det første værk
+                    </p>
 
-            <div class="actions">
+                    <h1>Helikopteren</h1>
 
-                @if (state.Station == 0)
-                {
+                    <p class="guide-description">
+                        Find Ovartacis helikopter, som er markeret
+                        med X1 på museumskortet.
+                    </p>
+
+                    <div class="map-card">
+
+                        <img src="/images/museum-map.png"
+                             alt="Museumskort med helikopteren ved X1, Ovartacis værelse ved X2 og maleriet ved X3." />
+
+                    </div>
+
+                    <div class="map-legend">
+
+                        <div>
+                            <span class="station-marker">1</span>
+                            <strong>Helikopteren</strong>
+                        </div>
+
+                        <div>
+                            <span class="station-marker optional">2</span>
+                            <span>Ovartacis værelse</span>
+                        </div>
+
+                        <div>
+                            <span class="station-marker optional">3</span>
+                            <span>Maleriet</span>
+                        </div>
+
+                    </div>
+
+                    <p class="guide-note">
+                        Efter helikopteren kan I udforske museet
+                        i jeres eget tempo.
+                    </p>
+
+                </div>
+
+                <div class="guide-navigation">
+
+                    <button name="move" value="next">
+                        Scan QR-kode
+                    </button>
+
                     <button class="secondary"
                             name="move"
                             value="back">
-                        Forrige
+                        ← Tilbage
                     </button>
-                }
 
-                <button name="move" value="next">
-                    Næste →
-                </button>
+                </div>
 
-            </div>
+            </section>
 
             break;
 
         case "scan":
 
-            <p class="eyebrow">
-                Station @(state.Station + 1) af @IndexModel.Works.Length
-            </p>
+            <section class="scan-screen">
 
-            <h1>Scan QR-kode</h1>
+                <div>
 
-            <p>
-                Brug simuleret scanning til at åbne værket i denne testversion.
-            </p>
+                    <p class="eyebrow">Tal Om Det</p>
 
-            <div class="actions">
+                    <h1>Scan QR-kode</h1>
 
-                <button class="secondary"
-                        name="move"
-                        value="back">
-                    Tilbage
-                </button>
+                    <p>
+                        @(Model.FirstStationCompleted
+                            ? "Find en Tal Om Det QR-kode ved et kunstværk."
+                            : "Find QR-koden ved helikopteren.")
+                    </p>
 
-                <button name="move" value="simulate">
-                    Simuler scanning
-                </button>
+                    <div class="scan-placeholder">
 
-            </div>
+                        <svg viewBox="0 0 100 100"
+                             width="90"
+                             height="90"
+                             aria-hidden="true">
+
+                            <rect x="10" y="10"
+                                  width="30" height="30"
+                                  rx="3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="5" />
+
+                            <rect x="19" y="19"
+                                  width="12" height="12"
+                                  fill="currentColor" />
+
+                            <rect x="60" y="10"
+                                  width="30" height="30"
+                                  rx="3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="5" />
+
+                            <rect x="69" y="19"
+                                  width="12" height="12"
+                                  fill="currentColor" />
+
+                            <rect x="10" y="60"
+                                  width="30" height="30"
+                                  rx="3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="5" />
+
+                            <rect x="19" y="69"
+                                  width="12" height="12"
+                                  fill="currentColor" />
+
+                            <path d="M60 60 H75 V75 H90 V90 H60 Z"
+                                  fill="currentColor" />
+
+                        </svg>
+
+                    </div>
+
+                    @if (Model.Error is not null)
+                    {
+                        <p class="validation-error" role="alert">
+                            @Model.Error
+                        </p>
+                    }
+
+                    <label for="qr-code">
+                        Indtast stationskode
+                    </label>
+
+                    <input id="qr-code"
+                           name="qrCode"
+                           type="text"
+                           placeholder="TALOMDET-01"
+                           maxlength="50"
+                           autocomplete="off"
+                           required />
+
+                    <p class="small-note">
+                        Midlertidig testfunktion.
+                        Kamerascanning tilføjes senere.
+                    </p>
+
+                </div>
+
+                <div class="guide-navigation">
+
+                    <button name="move" value="scan">
+                        Åbn kunstværk →
+                    </button>
+
+                    <button class="secondary"
+                            name="move"
+                            value="back"
+                            formnovalidate>
+                        ← Tilbage
+                    </button>
+
+                </div>
+
+            </section>
 
             break;
 
         case "work":
 
-            <p class="eyebrow">
-                Ovartaci · @work.Year
-            </p>
+            <section class="artwork-intro-screen">
 
-            <h1>@work.Name</h1>
+                <div class="artwork-hero">
 
-            <p>@work.Intro</p>
+                    <img src="@work.Image"
+                         alt="@work.Name" />
 
-            <p>
-                Tag et øjeblik til at se på værket, inden I begynder dialogen.
-            </p>
+                    <div class="welcome-gradient"></div>
 
-            <button name="move" value="next">
-                Vælg tema →
-            </button>
+                    <span class="museum-label">
+                        Museum Ovartaci
+                    </span>
+
+                </div>
+
+                <div class="artwork-content">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            Museum Ovartaci
+                        </p>
+
+                        <h1>@work.Name</h1>
+
+                        <div class="welcome-divider"></div>
+
+                        <p>@work.Intro</p>
+
+                        <div class="artwork-tip">
+
+                            <strong>Inden I begynder</strong>
+
+                            <p>
+                                Tag et øjeblik til at se på værket.
+                                Læg mærke til, hvad det får jer til
+                                at tænke og føle.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <button name="move" value="next">
+                        Begynd dialogen →
+                    </button>
+
+                </div>
+
+            </section>
 
             break;
 
@@ -355,8 +502,8 @@
                 </button>
 
                 <button name="move" value="next">
-                    @(shared && state.Station == IndexModel.Works.Length - 1
-                        ? "Afslut"
+                    @(shared
+                        ? "Afslut dialogen"
                         : "Videre →")
                 </button>
 
@@ -383,6 +530,92 @@
 
             break;
 
+        case "explore":
+
+            <section class="explore-screen">
+
+                <div class="explore-content">
+
+                    <div class="explore-icon">
+
+                        <svg viewBox="0 0 48 48"
+                             width="42"
+                             height="42"
+                             aria-hidden="true">
+
+                            <circle cx="24" cy="24" r="20"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5" />
+
+                            <path d="M32 16 L27 27 L16 32 L21 21 Z"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="1.5" />
+
+                        </svg>
+
+                    </div>
+
+                    <p class="eyebrow">
+                        Udforsk museet
+                    </p>
+
+                    <h1>
+                        Hvor går samtalen hen herfra?
+                    </h1>
+
+                    <div class="welcome-divider"></div>
+
+                    <p>
+                        Tag jer god tid og udforsk museet
+                        i jeres eget tempo.
+                    </p>
+
+                    @if (Model.Visited.Length < IndexModel.Works.Length)
+                    {
+                        <p>
+                            Hvis I møder et andet værk med en
+                            Tal Om Det QR-kode, kan I scanne den
+                            og fortsætte samtalen.
+                        </p>
+                    }
+                    else
+                    {
+                        <p>
+                            Der er ikke flere dialogstationer
+                            i denne prototype. Nyd resten af
+                            museumsoplevelsen i jeres eget tempo.
+                        </p>
+                    }
+
+                </div>
+
+                <div class="explore-navigation">
+
+                    @if (Model.Visited.Length < IndexModel.Works.Length)
+                    {
+                        <button name="move" value="scan">
+                            Scan QR-kode
+                        </button>
+                    }
+
+                    <button class="secondary"
+                            name="move"
+                            value="finish">
+                        Afslut spillet
+                    </button>
+
+                    <p class="small-note">
+                        I bestemmer selv, hvornår samtalen slutter.
+                    </p>
+
+                </div>
+
+            </section>
+
+            break;
+
         case "finish":
 
             <div class="hero" aria-hidden="true">◇</div>
@@ -390,11 +623,12 @@
             <h1>Tak for jeres samtale</h1>
 
             <p class="lead">
-                @string.Join(", ", Model.Names)
+                @string.Join(" og ", Model.Names)
             </p>
 
             <p>
-                Tag samtalen med jer videre, når I udforsker resten af udstillingen.
+                Tag samtalen med jer videre, når I udforsker
+                resten af udstillingen.
             </p>
 
             <button name="move" value="restart">

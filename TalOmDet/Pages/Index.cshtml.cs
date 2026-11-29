@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 public class IndexModel : PageModel
 {
+    // Datamodel for et samtaletema.
     public record Theme(
         string Name,
         string Description,
@@ -12,21 +13,25 @@ public class IndexModel : PageModel
         string Second
     );
 
+    // Datamodel for en museumsstation.
     public record Work(
+        int Id,
         string Name,
-        string Year,
+        string QrCode,
+        string Image,
         string Intro,
-        string Directions,
         Theme[] Themes
     );
 
+    // Museets tre stationer.
     public static readonly Work[] Works =
     [
         new(
-            "Helikopter",
-            "1973",
-            "Ovartacis helikopter i træ kan danne udgangspunkt for en samtale om længsel og frihed.",
-            "Find Ovartacis helikopter. Spørg eventuelt en medarbejder om vej.",
+            1,
+            "Helikopteren",
+            "TALOMDET-01",
+            "/images/artwork-1.png",
+            "Betragt helikopteren og reflekter over menneskets længsel efter frihed.",
             [
                 new(
                     "Frihed",
@@ -52,27 +57,58 @@ public class IndexModel : PageModel
         ),
 
         new(
-            "Komposition i rødt",
-            "1981",
-            "Se på de røde toner og værkets rytme. Læg mærke til, hvor blikket søger hen.",
-            "Find Komposition i rødt. Tag jer god tid til at se de andre værker undervejs.",
+            2,
+            "Ovartacis værelse",
+            "TALOMDET-02",
+            "/images/artwork-2.png",
+            "Tag et øjeblik til at betragte værelset og de genstande, der omgiver jer.",
+            [
+                new(
+                    "Tryghed",
+                    "Ro, nærvær og personlige rum",
+                    "Hvad betyder det for dig at have et sted, hvor du føler dig tryg?",
+                    "Hvad gør et rum til et hjem?"
+                ),
+
+                new(
+                    "Identitet",
+                    "Hvem vi er, og hvordan vi udtrykker os",
+                    "Hvad kan et menneskes værelse fortælle om dets identitet?",
+                    "Hvilke genstande i dit eget hjem fortæller noget om dig?"
+                ),
+
+                new(
+                    "Ensomhed og fællesskab",
+                    "Alenetid, relationer og tilhørsforhold",
+                    "Hvad er forskellen på at være alene og at føle sig ensom?",
+                    "Hvornår oplever du en følelse af fællesskab?"
+                )
+            ]
+        ),
+
+        new(
+            3,
+            "Maleriet",
+            "TALOMDET-03",
+            "/images/artwork-3.png",
+            "Betragt maleriets farver, former og detaljer. Læg mærke til, hvilke tanker og følelser det vækker.",
             [
                 new(
                     "Drømme og indre verdener",
                     "Forestillinger, drømme og indre landskaber",
                     "Hvilken indre verden forestiller I jer, når I ser værket?",
-                    "Hvilken stemning skaber de røde toner for jer?"
+                    "Hvilken stemning skaber maleriet for jer?"
                 ),
 
                 new(
                     "Identitet og forvandling",
                     "Hvem du er, og hvem du er blevet",
-                    "Hvor ser I en forandring i kompositionen?",
+                    "Hvor ser I en forandring i maleriet?",
                     "Hvordan kunne farverne fortælle om en forvandling?"
                 ),
 
                 new(
-                    "Liv, død og eftermæle",
+                    "Liv og eftermæle",
                     "Mening, arv og det vi efterlader",
                     "Hvad ved værket tror I, at andre vil huske?",
                     "Hvad ville I fremhæve, hvis I skulle beskrive værket for en anden?"
@@ -89,7 +125,8 @@ public class IndexModel : PageModel
         int Player = 0,
         int Topic = 0,
         bool Alternate = false,
-        bool HasChildren = false
+        bool HasChildren = false,
+        int[]? Visited = null
     );
 
     public Game State { get; private set; } = new();
@@ -97,6 +134,10 @@ public class IndexModel : PageModel
     public Work Current => Works[State.Station];
 
     public string[] Names => State.Names ?? [];
+
+    public int[] Visited => State.Visited ?? [];
+
+    public bool FirstStationCompleted => Visited.Contains(1);
 
     public string Active =>
         Names.ElementAtOrDefault(State.Player) ?? "";
@@ -113,11 +154,12 @@ public class IndexModel : PageModel
         int count = 2,
         string[]? players = null,
         int topic = 0,
-        bool hasChildren = false)
+        bool hasChildren = false,
+        string? qrCode = null)
     {
         State = Read();
 
-        // Valider spilleropsætningen på serveren.
+        // Valider spilleropsætning.
         if (State.Step == "setup" && move == "start")
         {
             if (count != 2 ||
@@ -139,7 +181,13 @@ public class IndexModel : PageModel
             }
         }
 
-        // Bestem næste spiltilstand.
+        // Identificer stationen ud fra QR-kodens indhold.
+        if (State.Step == "scan" && move == "scan")
+        {
+            return HandleScan(qrCode);
+        }
+
+        // Bestem spillets næste tilstand.
         var updated = (State.Step, move) switch
         {
             ("intro", "next") =>
@@ -165,7 +213,7 @@ public class IndexModel : PageModel
                     HasChildren: hasChildren
                 ),
 
-            ("guide", "back") when State.Station == 0 =>
+            ("guide", "back") =>
                 State with
                 {
                     Step = "setup"
@@ -180,13 +228,9 @@ public class IndexModel : PageModel
             ("scan", "back") =>
                 State with
                 {
-                    Step = "guide"
-                },
-
-            ("scan", "simulate") =>
-                State with
-                {
-                    Step = "work"
+                    Step = FirstStationCompleted
+                        ? "explore"
+                        : "guide"
                 },
 
             ("work", "next") or ("switch", "next") =>
@@ -204,7 +248,8 @@ public class IndexModel : PageModel
                     Alternate = false
                 },
 
-            ("question", "alternate") or ("shared", "alternate") =>
+            ("question", "alternate") or
+            ("shared", "alternate") =>
                 State with
                 {
                     Alternate = !State.Alternate
@@ -231,18 +276,32 @@ public class IndexModel : PageModel
                     Step = "shared"
                 },
 
-            ("shared", "next")
-                when State.Station + 1 < Works.Length =>
+            // Registrer den gennemførte station.
+            // Brugeren sendes ikke videre til et bestemt værk.
+            ("shared", "next") =>
                 State with
                 {
-                    Step = "guide",
-                    Station = State.Station + 1,
+                    Step = "explore",
+
+                    Visited = Visited
+                        .Append(Current.Id)
+                        .Distinct()
+                        .ToArray(),
+
                     Player = 0,
                     Topic = 0,
                     Alternate = false
                 },
 
-            ("shared", "next") =>
+            // Brugeren vælger selv at scanne et nyt værk.
+            ("explore", "scan") =>
+                State with
+                {
+                    Step = "scan"
+                },
+
+            // Brugeren vælger selv at afslutte spillet.
+            ("explore", "finish") =>
                 State with
                 {
                     Step = "finish"
@@ -254,15 +313,72 @@ public class IndexModel : PageModel
             _ => State
         };
 
-        // Gem spillets tilstand midlertidigt i Session.
-        HttpContext.Session.SetString(
-            "game",
-            JsonSerializer.Serialize(updated)
-        );
+        Save(updated);
 
         return RedirectToPage();
     }
 
+    // Kontrollerer, om stationskoden er gyldig.
+    private IActionResult HandleScan(string? qrCode)
+    {
+        var stationIndex = Array.FindIndex(
+            Works,
+            work => string.Equals(
+                work.QrCode,
+                qrCode?.Trim(),
+                StringComparison.OrdinalIgnoreCase
+            )
+        );
+
+        if (stationIndex == -1)
+        {
+            Error = "QR-koden tilhører ikke Tal Om Det.";
+
+            return Page();
+        }
+
+        var selectedWork = Works[stationIndex];
+
+        // Helikopteren skal gennemføres først.
+        if (!FirstStationCompleted && selectedWork.Id != 1)
+        {
+            Error = "Start ved helikopteren, før I fortsætter til de øvrige værker.";
+
+            return Page();
+        }
+
+        // Undgå at gennemføre samme station flere gange.
+        if (Visited.Contains(selectedWork.Id))
+        {
+            Error = "I har allerede gennemført dialogen ved dette værk.";
+
+            return Page();
+        }
+
+        var updated = State with
+        {
+            Step = "work",
+            Station = stationIndex,
+            Player = 0,
+            Topic = 0,
+            Alternate = false
+        };
+
+        Save(updated);
+
+        return RedirectToPage();
+    }
+
+    // Gem spillets tilstand i Session.
+    private void Save(Game game)
+    {
+        HttpContext.Session.SetString(
+            "game",
+            JsonSerializer.Serialize(game)
+        );
+    }
+
+    // Hent spillets tilstand fra Session.
     private Game Read()
     {
         var json = HttpContext.Session.GetString("game");
