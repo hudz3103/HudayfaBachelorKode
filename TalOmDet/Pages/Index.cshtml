@@ -1,0 +1,124 @@
+@page
+@model IndexModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var state = Model.State;
+    var work = Model.Current;
+}
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tal Om Det · Museum Ovartaci</title>
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+    <header>MUSEUM OVARTACI <span>◆</span> TAL OM DET</header>
+    <form method="post">
+    @switch (state.Step)
+    {
+        case "intro":
+            <div class="hero" aria-hidden="true">◈</div>
+            <h1>Tal Om Det</h1>
+            <p class="lead">Et spil om kunst, tanker og samtale.</p>
+            <ul><li>Find to værker på museet.</li><li>Vælg et tema og tal sammen om spørgsmålet.</li><li>Giv jer tid til at se på værket og lytte til hinanden.</li></ul>
+            <button name="move" value="next">Næste →</button>
+            break;
+        case "setup":
+            <h1>Hvem spiller?</h1>
+            <p>Vælg antal spillere, og skriv et navn eller kaldenavn.</p>
+            @if (Model.Error is not null) { <p role="alert">@Model.Error</p> }
+            <label for="count">Antal spillere</label>
+            <select name="count" id="count">
+                @for (var i = 1; i <= 4; i++)
+                {
+                    <option value="@i" selected="@(i == (Model.Names.Length == 0 ? 2 : Model.Names.Length))">@i</option>
+                }
+            </select>
+            <div id="players">
+            @for (var i = 0; i < 4; i++)
+            {
+                <label>Spiller @(i + 1)<input name="players" maxlength="30" value="@Model.Names.ElementAtOrDefault(i)"></label>
+            }
+            </div>
+            <div class="actions"><button class="secondary" name="move" value="back" formnovalidate>Forrige</button><button name="move" value="start">Næste →</button></div>
+            break;
+        case "guide":
+            <p class="eyebrow">Station @(state.Station + 1) af @IndexModel.Works.Length</p>
+            <h1>@(state.Station == 0 ? "Første værk" : "Andet værk")</h1>
+            <p class="lead">@work.Name</p><p>@work.Directions</p>
+            <div class="actions">
+                @if (state.Station == 0) { <button class="secondary" name="move" value="back">Forrige</button> }
+                <button name="move" value="next">Næste →</button>
+            </div>
+            break;
+        case "scan":
+            <p class="eyebrow">Station @(state.Station + 1) af @IndexModel.Works.Length</p>
+            <h1>Scan QR-kode</h1>
+            <p>Brug simuleret scanning til at åbne værket i denne testversion.</p>
+            <div class="actions"><button class="secondary" name="move" value="back">Tilbage</button><button name="move" value="simulate">Simuler scanning</button></div>
+            break;
+        case "work":
+            <p class="eyebrow">Ovartaci · @work.Year</p>
+            <h1>@work.Name</h1><p>@work.Intro</p>
+            <p>Tag et øjeblik til at se på værket, inden I begynder dialogen.</p>
+            <button name="move" value="next">Vælg tema →</button>
+            break;
+        case "theme":
+            <p class="eyebrow">@Model.Active · Det er din tur til at vælge</p>
+            <h1>Vælg et tema</h1>
+            <p>Hvad tiltaler dig mest i mødet med værket?</p>
+            @for (var i = 0; i < work.Themes.Length; i++)
+            {
+                <button class="theme" name="topic" value="@i"><strong>@work.Themes[i].Name</strong><span>@work.Themes[i].Description</span></button>
+            }
+            <input type="hidden" name="move" value="choose">
+            break;
+        case "question":
+        case "shared":
+            var shared = state.Step == "shared";
+            var theme = work.Themes[state.Topic];
+            var question = shared
+                ? (state.Alternate ? "Hvilken detalje ved værket ville I vise til en anden, og hvorfor?" : "Hvilken følelse står stærkest tilbage hos jer efter mødet med værket?")
+                : (state.Alternate ? theme.Second : theme.First);
+            <p class="eyebrow">@(shared ? "Værkets spørgsmål" : Model.Active + " · " + theme.Name)</p>
+            <h1>@(shared ? "Hvad siger kunstværket til jer?" : "Tal sammen")</h1>
+            <blockquote>@question</blockquote>
+            <p>Tag jer god tid. Lyt til hinanden. Der er ingen rigtige eller forkerte svar.</p>
+            <div class="actions"><button class="secondary" name="move" value="alternate">Nyt spørgsmål</button><button name="move" value="next">@(shared && state.Station == IndexModel.Works.Length - 1 ? "Afslut" : "Videre →")</button></div>
+            break;
+        case "switch":
+        case "round":
+            <p class="eyebrow">@(state.Step == "switch" ? "Skift" : "Næste runde")</p>
+            <h1>@(state.Step == "switch" ? "Nu er det " + Model.Active + "s tur" : "Nu er det værkets tur til at stille et spørgsmål")</h1>
+            <button name="move" value="next">Videre →</button>
+            break;
+        case "finish":
+            <div class="hero" aria-hidden="true">◇</div>
+            <h1>Tak for jeres samtale</h1><p class="lead">@string.Join(", ", Model.Names)</p>
+            <p>Tag samtalen med jer videre, når I udforsker resten af udstillingen.</p>
+            <button name="move" value="restart">Start forfra</button>
+            break;
+    }
+    </form>
+</main>
+<script>
+const count = document.querySelector('#count');
+if (count) {
+    const fields = document.querySelectorAll('#players input');
+    function updateFields() {
+        fields.forEach((field, index) => {
+            const active = index < Number(count.value);
+            field.closest('label').hidden = !active;
+            field.required = active;
+            field.disabled = !active;
+        });
+    }
+    count.addEventListener('change', updateFields);
+    updateFields();
+}
+</script>
+</body>
+</html>

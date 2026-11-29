@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    background: #171213;
+    color: #fbf0e6;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #431e29, transparent 64%);
+}
+
+main {
+    width: min(100%, 36rem);
+    margin: auto;
+    padding: 1.7rem clamp(1.15rem, 5vw, 2.5rem) 3rem;
+}
+
+header,
+.eyebrow {
+    color: #efbcb0;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #865a59;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font: normal clamp(2rem, 8vw, 4rem)/1.1 Georgia, serif;
+    margin: .45em 0 .35em;
+    overflow-wrap: anywhere;
+}
+
+p, li {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.lead {
+    font-size: 1.2rem;
+}
+
+ul {
+    padding-left: 1.15rem;
+    margin-bottom: 2rem;
+}
+
+.hero {
+    display: grid;
+    place-items: center;
+    height: 8rem;
+    border: 1px solid #865a59;
+    border-radius: 1.4rem;
+    background: linear-gradient(125deg, #6a2b38, #301c28 60%, #835849);
+    color: #f5c8a9;
+    font-size: 3.5rem;
+}
+
+button, input, select {
+    font: inherit;
+    font-size: max(1rem, 16px);
+    min-height: 48px;
+    border-radius: .75rem;
+}
+
+button {
+    padding: .65rem 1rem;
+    background: #f4c3a7;
+    border: 1px solid #f4c3a7;
+    color: #321b22;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #fff6eb;
+    outline-offset: 3px;
+}
+
+.secondary, .theme {
+    background: #302124;
+    color: #fff3ec;
+    border-color: #a47770;
+}
+
+.theme {
+    width: 100%;
+    text-align: left;
+    margin: .35rem 0;
+    padding: 1rem;
+}
+
+.theme span {
+    display: block;
+    font-weight: 400;
+    margin-top: .25rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-top: .8rem;
+}
+
+label[hidden] {
+    display: none;
+}
+
+input, select {
+    background: #281b20;
+    border: 1px solid #a47770;
+    color: inherit;
+    padding: .6rem;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin: .25rem 0 .8rem;
+}
+
+blockquote {
+    font: normal clamp(1.3rem, 5vw, 2rem)/1.4 Georgia, serif;
+    background: #38232a;
+    border-left: 3px solid #efbcb0;
+    border-radius: 0 .8rem .8rem 0;
+    margin: 1.5rem 0;
+    padding: 1rem;
+}
+
+/* På telefon stables knapperne, så hver handling har plads. */
+@media (max-width: 30rem) {
+    form button,
+    select {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
