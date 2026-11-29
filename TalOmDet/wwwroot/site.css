@@ -1,159 +1,520 @@
-* {
-    box-sizing: border-box;
-}
+/* ========================================
+   DESIGN TOKENS
+   ======================================== */
 
 :root {
-    color-scheme: dark;
-    font-family: system-ui, sans-serif;
-    background: #171213;
-    color: #fbf0e6;
+  --color-background: #f4efe6;
+  --color-primary: #1c1814;
+  --color-accent: #7a5c3e;
+  --color-muted: #7a6e62;
+  --color-secondary: #eae3d6;
+  --color-border: #e0d8cc;
+  --color-card: #faf6ee;
+  --color-dark: #2a2018;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  color-scheme: light;
+
+  font-family: var(--font-body);
+  color: var(--color-primary);
+
+  background: var(--color-dark);
+}
+
+/* ========================================
+   GLOBAL STYLING
+   ======================================== */
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(ellipse at top, #431e29, transparent 64%);
+  margin: 0;
+  min-height: 100dvh;
 }
 
-main {
-    width: min(100%, 36rem);
-    margin: auto;
-    padding: 1.7rem clamp(1.15rem, 5vw, 2.5rem) 3rem;
+.app-container {
+  width: 100%;
+  max-width: 430px;
+
+  min-height: 100dvh;
+
+  margin: 0 auto;
+
+  background: var(--color-background);
 }
 
-header,
-.eyebrow {
-    color: #efbcb0;
-    font-size: .76rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
+.game-form {
+  min-height: 100dvh;
+  padding: 48px 24px;
 }
 
-header {
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #865a59;
-    margin-bottom: 2rem;
+.game-form:has(.welcome-screen) {
+  padding: 0;
 }
 
 h1 {
-    font: normal clamp(2rem, 8vw, 4rem)/1.1 Georgia, serif;
-    margin: .45em 0 .35em;
-    overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  margin: 0 0 16px;
+
+  overflow-wrap: anywhere;
 }
 
-p, li {
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+p,
+li {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+p {
+  color: var(--color-muted);
 }
 
 .lead {
-    font-size: 1.2rem;
+  font-size: 18px;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 ul {
-    padding-left: 1.15rem;
-    margin-bottom: 2rem;
+  padding-left: 20px;
 }
 
-.hero {
-    display: grid;
-    place-items: center;
-    height: 8rem;
-    border: 1px solid #865a59;
-    border-radius: 1.4rem;
-    background: linear-gradient(125deg, #6a2b38, #301c28 60%, #835849);
-    color: #f5c8a9;
-    font-size: 3.5rem;
-}
-
-button, input, select {
-    font: inherit;
-    font-size: max(1rem, 16px);
-    min-height: 48px;
-    border-radius: .75rem;
-}
+/* ========================================
+   BUTTONS
+   ======================================== */
 
 button {
-    padding: .65rem 1rem;
-    background: #f4c3a7;
-    border: 1px solid #f4c3a7;
-    color: #321b22;
-    font-weight: 700;
-    cursor: pointer;
+  width: 100%;
+  min-height: 52px;
+
+  padding: 16px 24px;
+
+  background: var(--color-primary);
+  color: var(--color-background);
+
+  border: 1px solid transparent;
+  border-radius: 16px;
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: opacity 0.2s ease;
 }
 
-:focus-visible {
-    outline: 3px solid #fff6eb;
-    outline-offset: 3px;
+button:hover {
+  opacity: 0.9;
 }
 
-.secondary, .theme {
-    background: #302124;
-    color: #fff3ec;
-    border-color: #a47770;
+button:active {
+  opacity: 0.8;
 }
 
-.theme {
-    width: 100%;
-    text-align: left;
-    margin: .35rem 0;
-    padding: 1rem;
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.theme span {
-    display: block;
-    font-weight: 400;
-    margin-top: .25rem;
+.secondary {
+  background: transparent;
+  color: var(--color-primary);
+
+  border-color: var(--color-border);
 }
 
 .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .65rem;
-    margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-top: 24px;
 }
 
+.actions button {
+  flex: 1;
+}
+
+/* ========================================
+   FORM ELEMENTS
+   ======================================== */
+
 label {
-    display: block;
-    margin-top: .8rem;
+  display: block;
+
+  margin-top: 16px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--color-primary);
 }
 
 label[hidden] {
-    display: none;
+  display: none;
 }
 
-input, select {
-    background: #281b20;
-    border: 1px solid #a47770;
-    color: inherit;
-    padding: .6rem;
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 16px;
+  margin-top: 8px;
+
+  font-family: var(--font-body);
+  font-size: 16px;
+
+  color: var(--color-primary);
+
+  background: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
 }
 
-input {
-    display: block;
-    width: 100%;
-    margin: .25rem 0 .8rem;
+input[type="hidden"] {
+  display: none;
 }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   THEME BUTTONS
+   ======================================== */
+
+.theme {
+  width: 100%;
+
+  margin: 6px 0;
+  padding: 20px;
+
+  text-align: left;
+
+  background: var(--color-secondary);
+  color: var(--color-primary);
+
+  border: 1px solid var(--color-border);
+}
+
+.theme strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.theme span {
+  display: block;
+
+  margin-top: 6px;
+
+  color: var(--color-muted);
+
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ========================================
+   QUESTION CARDS
+   ======================================== */
 
 blockquote {
-    font: normal clamp(1.3rem, 5vw, 2rem)/1.4 Georgia, serif;
-    background: #38232a;
-    border-left: 3px solid #efbcb0;
-    border-radius: 0 .8rem .8rem 0;
-    margin: 1.5rem 0;
-    padding: 1rem;
+  margin: 24px 0;
+  padding: 28px;
+
+  background: var(--color-secondary);
+
+  border-radius: 16px;
+
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: var(--color-primary);
 }
 
-/* På telefon stables knapperne, så hver handling har plads. */
-@media (max-width: 30rem) {
-    form button,
-    select {
-        width: 100%;
-    }
+/* ========================================
+   GENERIC HERO
+   ======================================== */
 
-    .actions {
-        flex-direction: column;
-    }
+.hero {
+  display: grid;
+  place-items: center;
+
+  height: 180px;
+
+  margin-bottom: 32px;
+
+  background: var(--color-secondary);
+  color: var(--color-accent);
+
+  border-radius: 16px;
+
+  font-size: 56px;
+}
+
+/* ========================================
+   WELCOME SCREEN
+   ======================================== */
+
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100dvh;
+
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+/* Artwork image */
+
+.welcome-hero {
+  position: relative;
+
+  width: 100%;
+  height: 280px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+}
+
+.welcome-hero img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.welcome-gradient {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 128px;
+
+  background: linear-gradient(to bottom, transparent, var(--color-background));
+}
+
+/* Museum name */
+
+.museum-label {
+  position: absolute;
+
+  top: 48px;
+  left: 0;
+
+  width: 100%;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Welcome content */
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  flex: 1;
+
+  gap: 32px;
+
+  padding: 16px 32px 40px;
+}
+
+.welcome-content h1 {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  letter-spacing: -0.01em;
+
+  margin: 0 0 16px;
+}
+
+.welcome-divider {
+  width: 40px;
+  height: 1px;
+
+  background: var(--color-accent);
+
+  margin-bottom: 16px;
+}
+
+.welcome-subtitle {
+  max-width: 260px;
+
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Instructions */
+
+.welcome-instructions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.welcome-instructions li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  color: var(--color-muted);
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.welcome-instructions span {
+  flex-shrink: 0;
+
+  color: var(--color-accent);
+
+  font-size: 14px;
+}
+
+/* Navigation */
+
+.welcome-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+}
+
+.welcome-navigation button {
+  width: auto;
+  min-height: 52px;
+
+  padding: 12px 24px;
+
+  border-radius: 16px;
+}
+
+/* Progress indicator */
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.progress-dots span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 20px;
+
+  background: #c8beb2;
+}
+
+.progress-dots .active {
+  width: 20px;
+
+  background: var(--color-primary);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (min-width: 640px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 24px;
+  }
+
+  .app-container {
+    min-height: calc(100dvh - 48px);
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .welcome-screen,
+  .game-form {
+    min-height: calc(100dvh - 48px);
+  }
+}
+
+@media (max-width: 360px) {
+  .welcome-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .welcome-content h1 {
+    font-size: 36px;
+  }
+
+  .welcome-navigation {
+    gap: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
 }
