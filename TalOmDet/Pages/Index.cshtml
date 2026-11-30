@@ -79,7 +79,10 @@
 
             break;
 
+        
         case "setup":
+
+            var selectedCount = Math.Clamp(Model.Names.Length, 2, 4);
 
             <section class="setup-screen">
 
@@ -88,7 +91,7 @@
                     <h1>Hvem spiller?</h1>
 
                     <p class="setup-subtitle">
-                        Indtast navnene på de to spillere.
+                        Vælg antal spillere, og indtast jeres navne.
                     </p>
 
                     @if (Model.Error is not null)
@@ -99,74 +102,67 @@
                     }
 
                     <input type="hidden"
+                           id="player-count-value"
                            name="count"
-                           value="2" />
+                           value="@selectedCount" />
 
                     <div class="player-count">
 
                         <div class="player-count-header">
                             <span>Antal spillere</span>
-                            <strong>2</strong>
+                            <small>2–4 personer</small>
                         </div>
 
-                        <div class="player-track" aria-hidden="true">
+                        <div class="player-count-options"
+                             role="group"
+                             aria-label="Antal spillere">
 
-                            <div class="player-track-line"></div>
-                            <div class="player-track-filled"></div>
+                            @for (var number = 2; number <= 4; number++)
+                            {
+                                <button type="button"
+                                        class="player-count-option @(number == selectedCount ? "selected" : "")"
+                                        data-count="@number"
+                                        aria-pressed="@(number == selectedCount ? "true" : "false")">
 
-                            <div class="player-track-points">
-                                <span class="completed"></span>
-                                <span class="selected"></span>
-                                <span></span>
-                                <span></span>
-                            </div>
+                                    <strong>@number</strong>
 
-                        </div>
+                                    <span>Spillere</span>
 
-                        <div class="player-track-numbers" aria-hidden="true">
-                            <span class="completed">1</span>
-                            <span class="selected">2</span>
-                            <span>3</span>
-                            <span>4</span>
+                                </button>
+                            }
+
                         </div>
 
                     </div>
 
                     <div class="player-inputs">
 
-                        <div class="player-input-group">
+                        @for (var i = 0; i < 4; i++)
+                        {
+                            var letter = (char)('A' + i);
+                            var inputId = $"player-{letter}";
+                            var visible = i < selectedCount;
 
-                            <label for="player-a">
-                                Spiller A
-                            </label>
+                            <div class="player-input-group"
+                                 data-player-index="@i"
+                                 hidden="@(!visible)">
 
-                            <input id="player-a"
-                                   name="players"
-                                   type="text"
-                                   placeholder="Navn"
-                                   maxlength="30"
-                                   autocomplete="off"
-                                   value="@Model.Names.ElementAtOrDefault(0)"
-                                   required />
+                                <label for="@inputId">
+                                    Spiller @letter
+                                </label>
 
-                        </div>
+                                <input id="@inputId"
+                                       name="players"
+                                       type="text"
+                                       placeholder="Navn eller kaldenavn"
+                                       maxlength="30"
+                                       autocomplete="off"
+                                       value="@Model.Names.ElementAtOrDefault(i)"
+                                       required="@visible"
+                                       disabled="@(!visible)" />
 
-                        <div class="player-input-group">
-
-                            <label for="player-b">
-                                Spiller B
-                            </label>
-
-                            <input id="player-b"
-                                   name="players"
-                                   type="text"
-                                   placeholder="Navn"
-                                   maxlength="30"
-                                   autocomplete="off"
-                                   value="@Model.Names.ElementAtOrDefault(1)"
-                                   required />
-
-                        </div>
+                            </div>
+                        }
 
                     </div>
 
@@ -216,6 +212,7 @@
             </section>
 
             break;
+
 
         case "guide":
 
@@ -462,6 +459,29 @@
 
                     </div>
 
+                    <div class="turn-progress">
+
+                <div class="turn-progress-track"
+                    aria-hidden="true">
+
+                    @for (var i = 0; i < Model.Names.Length; i++)
+                    {
+                        <span class="@(i < state.Player
+                            ? "completed"
+                            : i == state.Player
+                                ? "active"
+                                : "")">
+                        </span>
+                    }
+
+                </div>
+
+                <span class="turn-progress-label">
+                    Spiller @(state.Player + 1) af @Model.Names.Length
+                </span>
+
+            </div>
+
                     <p class="eyebrow">
                         Det er din tur
                     </p>
@@ -555,7 +575,7 @@
 
                         <span>
                             @(shared
-                                ? "Begge spillere"
+                                ? "Alle spillere"
                                 : Model.Active)
                         </span>
 
@@ -735,7 +755,7 @@
                     else
                     {
                         <p>
-                            I har begge haft mulighed for at dele
+                            I har alle haft mulighed for at dele
                             jeres tanker.
                             Nu inviterer kunstværket jer til
                             at reflektere sammen.
@@ -864,7 +884,10 @@
                     <div class="welcome-divider"></div>
 
                     <p class="finish-names">
-                        @string.Join(" og ", Model.Names)
+                        @(Model.Names.Length > 1
+                            ? string.Join(", ", Model.Names.Take(Model.Names.Length - 1))
+                                + " og " + Model.Names.Last()
+                            : string.Join(", ", Model.Names))
                     </p>
 
                     <p>
@@ -898,43 +921,3 @@
     }
 
 </form>
-
-@section Scripts {
-
-    <script>
-
-        const playerA = document.querySelector('#player-a');
-        const playerB = document.querySelector('#player-b');
-        const nextButton = document.querySelector('#setup-next');
-
-        if (playerA && playerB && nextButton) {
-
-            function validatePlayers() {
-
-                const validA =
-                    playerA.value.trim().length > 0;
-
-                const validB =
-                    playerB.value.trim().length > 0;
-
-                nextButton.disabled = !(validA && validB);
-
-            }
-
-            playerA.addEventListener(
-                'input',
-                validatePlayers
-            );
-
-            playerB.addEventListener(
-                'input',
-                validatePlayers
-            );
-
-            validatePlayers();
-
-        }
-
-    </script>
-
-}

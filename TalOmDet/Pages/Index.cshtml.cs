@@ -68,14 +68,15 @@ public class IndexModel : PageModel
 
         if (State.Step == "setup" && move == "start")
         {
-            if (count != 2 ||
+            if (count < 2 ||
+                count > 4 ||
                 players is null ||
-                players.Length != 2 ||
+                players.Length != count ||
                 players.Any(name =>
                     string.IsNullOrWhiteSpace(name) ||
                     name.Length > 30))
             {
-                Error = "Indtast et navn eller kaldenavn for begge spillere.";
+                Error = "Indtast et navn eller kaldenavn for alle spillere.";
 
                 State = State with
                 {

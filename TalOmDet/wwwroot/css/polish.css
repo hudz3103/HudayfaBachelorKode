@@ -523,3 +523,284 @@ body.map-modal-open {
     gap: 6px;
   }
 }
+
+/* ========================================
+   DYNAMIC PLAYER SETUP
+   ======================================== */
+
+.setup-screen {
+  padding-top: 40px;
+}
+
+.setup-subtitle {
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+/* Player count selector */
+
+.setup-screen .player-count {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 14px;
+
+  padding: 16px;
+  margin-bottom: 24px;
+
+  background: var(--color-secondary);
+  border-radius: 16px;
+}
+
+.setup-screen .player-count-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 0;
+}
+
+.player-count-header small {
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Three equal options */
+
+.player-count-options {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.player-count-options .player-count-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  min-width: 0;
+  min-height: 76px;
+
+  padding: 12px 4px;
+
+  color: var(--color-primary);
+  background: var(--color-card);
+
+  border: 1px solid #d7cdbf;
+  border-radius: 12px;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.player-count-option strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.player-count-option span {
+  font-size: 11px;
+  font-weight: 400;
+
+  color: var(--color-muted);
+}
+
+/* Selected number of players */
+
+.player-count-options .player-count-option.selected {
+  background: var(--color-primary);
+  color: var(--color-background);
+  border-color: var(--color-primary);
+}
+
+.player-count-option.selected span {
+  color: var(--color-background);
+}
+
+.player-count-option:not(.selected):hover {
+  border-color: var(--color-accent);
+}
+
+.player-count-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   DYNAMIC NAME FIELDS
+   ======================================== */
+
+.setup-screen .player-inputs {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.player-input-group[hidden] {
+  display: none !important;
+}
+
+.setup-screen .player-input-group label {
+  margin-bottom: 6px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.1em;
+
+  color: var(--color-muted);
+}
+
+.setup-screen .player-input-group input {
+  min-height: 52px;
+
+  padding: 14px 16px;
+
+  font-size: 16px;
+
+  background: #efe9df;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+}
+
+.setup-screen .player-input-group input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-card);
+}
+
+.setup-screen .player-input-group input::placeholder {
+  color: #776b5d;
+}
+
+/* ========================================
+   DIALOG GROUND RULES
+   ======================================== */
+
+.setup-screen .dialog-ground-rules {
+  padding: 18px;
+
+  background: var(--color-secondary);
+
+  border-radius: 14px;
+}
+
+.setup-screen .dialog-ground-rules .eyebrow {
+  margin: 0 0 10px;
+}
+
+.setup-screen .dialog-ground-rules p:not(.eyebrow) {
+  margin: 8px 0 0;
+
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.setup-screen .setup-navigation {
+  padding-top: 24px;
+}
+
+/* ========================================
+   PLAYER TURN PROGRESS
+   ======================================== */
+
+.turn-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin: 0 0 24px;
+}
+
+.turn-progress-track {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.turn-progress-track span {
+  display: block;
+
+  width: 24px;
+  height: 5px;
+
+  background: #d7cdbf;
+  border-radius: 10px;
+}
+
+.turn-progress-track span.completed {
+  background: var(--color-accent);
+}
+
+.turn-progress-track span.active {
+  background: var(--color-primary);
+}
+
+.turn-progress-label {
+  color: var(--color-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   RESPONSIVE PLAYER SETUP
+   ======================================== */
+
+@media (max-width: 360px) {
+  .setup-screen {
+    padding-top: 28px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .setup-screen .player-count {
+    padding: 12px;
+  }
+
+  .player-count-options {
+    gap: 6px;
+  }
+
+  .player-count-options .player-count-option {
+    min-height: 68px;
+  }
+
+  .setup-screen .setup-navigation {
+    gap: 6px;
+  }
+
+  .setup-screen .setup-navigation button {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 14px;
+  }
+
+  .setup-screen .progress-dots {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-count-options .player-count-option {
+    transition: none;
+  }
+}

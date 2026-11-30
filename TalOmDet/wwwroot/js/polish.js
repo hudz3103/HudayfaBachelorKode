@@ -3,15 +3,76 @@ document.addEventListener("DOMContentLoaded", () => {
   // PLAYER SETUP
   // ========================================
 
-  const playerCount = document.querySelector(".player-count");
+  const setupScreen = document.querySelector(".setup-screen");
 
-  if (playerCount) {
-    playerCount.innerHTML = `
-            <div class="player-count-header">
-                <span>Antal spillere</span>
-                <strong>2</strong>
-            </div>
-        `;
+  if (setupScreen) {
+    const countInput = setupScreen.querySelector("#player-count-value");
+
+    const countButtons = Array.from(
+      setupScreen.querySelectorAll(".player-count-option"),
+    );
+
+    const playerGroups = Array.from(
+      setupScreen.querySelectorAll(".player-input-group"),
+    );
+
+    const nextButton = setupScreen.querySelector("#setup-next");
+
+    let selectedCount = Number(countInput.value);
+
+    function validatePlayers() {
+      const activePlayers = playerGroups.slice(0, selectedCount);
+
+      const valid = activePlayers.every((group) => {
+        const input = group.querySelector("input");
+
+        return input.value.trim().length > 0 && input.value.length <= 30;
+      });
+
+      nextButton.disabled = !valid;
+    }
+
+    function updatePlayerCount(count) {
+      selectedCount = Math.max(2, Math.min(4, count));
+
+      countInput.value = selectedCount;
+
+      countButtons.forEach((button) => {
+        const selected = Number(button.dataset.count) === selectedCount;
+
+        button.classList.toggle("selected", selected);
+
+        button.setAttribute("aria-pressed", String(selected));
+      });
+
+      playerGroups.forEach((group, index) => {
+        const visible = index < selectedCount;
+
+        const input = group.querySelector("input");
+
+        group.hidden = !visible;
+
+        input.disabled = !visible;
+
+        input.required = visible;
+      });
+
+      validatePlayers();
+    }
+
+    countButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        updatePlayerCount(Number(button.dataset.count));
+      });
+    });
+
+    playerGroups.forEach((group) => {
+      const input = group.querySelector("input");
+
+      input.addEventListener("input", validatePlayers);
+    });
+
+    updatePlayerCount(selectedCount);
   }
 
   // ========================================
