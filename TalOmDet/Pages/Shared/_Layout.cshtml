@@ -47,12 +47,17 @@
 
     </main>
 
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"
-            defer></script>
+    @if (ViewData.Model is IndexModel pageModel &&
+         pageModel.State.Step == "scan")
+    {
+        <script src="~/lib/html5-qrcode/html5-qrcode.min.js"
+                asp-append-version="true"
+                defer></script>
 
-    <script src="~/js/qr-scanner.js"
-            asp-append-version="true"
-            defer></script>
+        <script src="~/js/qr-scanner.js"
+                asp-append-version="true"
+                defer></script>
+    }
 
     <script src="~/js/polish.js"
             asp-append-version="true"
