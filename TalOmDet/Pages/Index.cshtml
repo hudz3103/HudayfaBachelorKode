@@ -15,38 +15,48 @@
             <section class="welcome-screen">
 
                 <div class="welcome-hero">
+
                     <img src="/images/welcome.png" alt="" />
+
                     <div class="welcome-gradient"></div>
 
                     <span class="museum-label">
                         Museum Ovartaci
                     </span>
+
                 </div>
 
                 <div class="welcome-content">
 
                     <div>
+
                         <h1>Tal Om Det</h1>
+
                         <div class="welcome-divider"></div>
 
                         <p class="welcome-subtitle">
                             Et spil om kunst, tanker og samtale.
                         </p>
+
                     </div>
 
                     <ul class="welcome-instructions">
+
                         <li>
                             <span>◎</span>
                             Find kunstværker ved hjælp af QR-koder
                         </li>
+
                         <li>
                             <span>◈</span>
                             Vælg temaer og besvar refleksive spørgsmål
                         </li>
+
                         <li>
                             <span>◇</span>
                             Lad samtalen føre jer et nyt sted hen
                         </li>
+
                     </ul>
 
                     <div class="welcome-navigation">
@@ -88,7 +98,9 @@
                         </p>
                     }
 
-                    <input type="hidden" name="count" value="2" />
+                    <input type="hidden"
+                           name="count"
+                           value="2" />
 
                     <div class="player-count">
 
@@ -124,7 +136,9 @@
 
                         <div class="player-input-group">
 
-                            <label for="player-a">Spiller A</label>
+                            <label for="player-a">
+                                Spiller A
+                            </label>
 
                             <input id="player-a"
                                    name="players"
@@ -139,7 +153,9 @@
 
                         <div class="player-input-group">
 
-                            <label for="player-b">Spiller B</label>
+                            <label for="player-b">
+                                Spiller B
+                            </label>
 
                             <input id="player-b"
                                    name="players"
@@ -154,25 +170,23 @@
 
                     </div>
 
-                    <label class="children-card" for="has-children">
+                    <div class="dialog-ground-rules">
 
-                        <input id="has-children"
-                               type="checkbox"
-                               name="hasChildren"
-                               value="true"
-                               checked="@state.HasChildren" />
+                        <p class="eyebrow">
+                            Inden I begynder
+                        </p>
 
-                        <div>
-                            <span class="children-title">
-                                Er der børn i gruppen?
-                            </span>
+                        <p>
+                            Lyt til hinanden med åbenhed.
+                            Der er ingen rigtige eller forkerte svar.
+                        </p>
 
-                            <span class="children-description">
-                                Spørgsmålene tilpasses, så de er lettere at forstå.
-                            </span>
-                        </div>
+                        <p>
+                            I bestemmer selv, hvor meget I vil dele,
+                            og kan altid springe et spørgsmål over.
+                        </p>
 
-                    </label>
+                    </div>
 
                 </div>
 
@@ -354,8 +368,8 @@
                            required />
 
                     <p class="small-note">
-                        Midlertidig testfunktion.
-                        Kamerascanning tilføjes senere.
+                        Hvis kameraet ikke virker, kan I indtaste
+                        stationskoden manuelt.
                     </p>
 
                 </div>
@@ -436,27 +450,91 @@
 
         case "theme":
 
-            <p class="eyebrow">
-                @Model.Active · Det er din tur til at vælge
-            </p>
+            <section class="theme-screen">
 
-            <h1>Vælg et tema</h1>
+                <div>
 
-            <p>Hvad tiltaler dig mest i mødet med værket?</p>
+                    <div class="dialog-header">
 
-            @for (var i = 0; i < work.Themes.Length; i++)
-            {
-                <button class="theme"
-                        name="topic"
-                        value="@i">
+                        <span>@Model.Active</span>
 
-                    <strong>@work.Themes[i].Name</strong>
-                    <span>@work.Themes[i].Description</span>
+                        <span>@work.Name</span>
 
-                </button>
-            }
+                    </div>
 
-            <input type="hidden" name="move" value="choose" />
+                    <p class="eyebrow">
+                        Det er din tur
+                    </p>
+
+                    <h1>Vælg et tema</h1>
+
+                    <p>
+                        Hvad tiltaler dig mest i mødet med værket?
+                    </p>
+
+                    <div class="theme-options">
+
+                        @for (var i = 0; i < work.Themes.Length; i++)
+                        {
+                            <button class="theme-choice"
+                                    name="topic"
+                                    value="@i"
+                                    disabled="@(!Model.ThemeAvailable(i))">
+
+                                <span class="theme-number">
+                                    0@(i + 1)
+                                </span>
+
+                                <span class="theme-text">
+
+                                    <strong>
+                                        @work.Themes[i].Name
+                                    </strong>
+
+                                    <span>
+                                        @work.Themes[i].Description
+                                    </span>
+
+                                    @if (!Model.ThemeAvailable(i))
+                                    {
+                                        <small>
+                                            Ingen nye spørgsmål
+                                        </small>
+                                    }
+
+                                </span>
+
+                                <span class="theme-arrow"
+                                      aria-hidden="true">
+                                    →
+                                </span>
+
+                            </button>
+                        }
+
+                    </div>
+
+                </div>
+
+                <div class="dialog-footer">
+
+                    <p class="dialog-reminder">
+                        Vælg det tema, du har lyst til at tale om.
+                    </p>
+
+                    <button class="text-button"
+                            name="topic"
+                            value="-1">
+                        Spring min tur over
+                    </button>
+
+                </div>
+
+                <input type="hidden"
+                       name="move"
+                       value="choose" />
+
+            </section>
 
             break;
 
@@ -464,69 +542,219 @@
         case "shared":
 
             var shared = state.Step == "shared";
-            var theme = work.Themes[state.Topic];
 
-            var question = shared
-                ? (state.Alternate
-                    ? "Hvilken detalje ved værket ville I vise til en anden, og hvorfor?"
-                    : "Hvilken følelse står stærkest tilbage hos jer efter mødet med værket?")
-                : (state.Alternate
-                    ? theme.Second
-                    : theme.First);
+            var themeName = shared
+                ? "Fælles refleksion"
+                : work.Themes[state.Topic].Name;
 
-            <p class="eyebrow">
-                @(shared
-                    ? "Værkets spørgsmål"
-                    : Model.Active + " · " + theme.Name)
-            </p>
+            <section class="dialog-screen">
 
-            <h1>
-                @(shared
-                    ? "Hvad siger kunstværket til jer?"
-                    : "Tal sammen")
-            </h1>
+                <div>
 
-            <blockquote>@question</blockquote>
+                    <div class="dialog-header">
 
-            <p>
-                Tag jer god tid. Lyt til hinanden.
-                Der er ingen rigtige eller forkerte svar.
-            </p>
+                        <span>
+                            @(shared
+                                ? "Begge spillere"
+                                : Model.Active)
+                        </span>
 
-            <div class="actions">
+                        <span>@work.Name</span>
 
-                <button class="secondary"
-                        name="move"
-                        value="alternate">
-                    Nyt spørgsmål
-                </button>
+                    </div>
 
-                <button name="move" value="next">
-                    @(shared
-                        ? "Afslut dialogen"
-                        : "Videre →")
-                </button>
+                    <div class="dialog-heading">
 
-            </div>
+                        <p class="eyebrow">
+                            @themeName
+                        </p>
+
+                        <h1>
+                            @(shared
+                                ? "Værkets spørgsmål"
+                                : "Tal sammen")
+                        </h1>
+
+                    </div>
+
+                    <div class="dialog-card">
+
+                        <span class="quote-symbol"
+                              aria-hidden="true">
+                            “
+                        </span>
+
+                        <p class="dialog-question">
+
+                            @(state.CurrentQuestion
+                                ?? "Der er ikke flere nye spørgsmål i denne runde.")
+
+                        </p>
+
+                        <div class="dialog-card-divider"></div>
+
+                    </div>
+
+                    <p class="dialog-reminder">
+                        Tag jer god tid og lyt til hinanden.
+                        I bestemmer selv, hvor meget I vil dele.
+                    </p>
+
+                </div>
+
+                <div class="dialog-footer">
+
+                    <button name="move" value="next">
+                        @(shared
+                            ? "Afslut dialogen"
+                            : "Videre →")
+                    </button>
+
+                    @if (Model.CanDrawAnother)
+                    {
+                        <button class="secondary"
+                                name="move"
+                                value="alternate">
+                            Spring spørgsmålet over
+                        </button>
+                    }
+                    else
+                    {
+                        <p class="small-note">
+                            Der er ikke flere nye spørgsmål.
+                            I kan gå videre uden at svare.
+                        </p>
+                    }
+
+                </div>
+
+            </section>
 
             break;
 
         case "switch":
         case "round":
 
-            <p class="eyebrow">
-                @(state.Step == "switch" ? "Skift" : "Næste runde")
-            </p>
+            var isSwitch = state.Step == "switch";
 
-            <h1>
-                @(state.Step == "switch"
-                    ? "Nu er det " + Model.Active + "s tur"
-                    : "Nu er det værkets tur til at stille et spørgsmål")
-            </h1>
+            <section class="transition-screen">
 
-            <button name="move" value="next">
-                Videre →
-            </button>
+                <div class="transition-content">
+
+                    <div class="transition-icon">
+
+                        @if (isSwitch)
+                        {
+                            <svg viewBox="0 0 48 48"
+                                 width="44"
+                                 height="44"
+                                 aria-hidden="true">
+
+                                <circle cx="18" cy="14"
+                                        r="6"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5" />
+
+                                <path d="M7 32 C7 21 29 21 29 32"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="1.5" />
+
+                                <path d="M29 12 H41 M36 7 L41 12 L36 17"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="1.5" />
+
+                            </svg>
+                        }
+                        else
+                        {
+                            <svg viewBox="0 0 48 48"
+                                 width="44"
+                                 height="44"
+                                 aria-hidden="true">
+
+                                <rect x="7" y="8"
+                                      width="34"
+                                      height="30"
+                                      rx="4"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="1.5" />
+
+                                <circle cx="17" cy="17"
+                                        r="3"
+                                        fill="currentColor" />
+
+                                <path d="M10 32 L20 23 L27 30 L36 19 L40 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="1.5" />
+
+                            </svg>
+                        }
+
+                    </div>
+
+                    <p class="eyebrow">
+                        @(isSwitch
+                            ? "Spillerskift"
+                            : "Fælles refleksion")
+                    </p>
+
+                    <h1>
+
+                        @if (isSwitch)
+                        {
+                            <text>
+                                Nu er det din tur,
+                                <span class="transition-name">
+                                    @Model.Active
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>
+                                Nu er det værkets tur
+                            </text>
+                        }
+
+                    </h1>
+
+                    <div class="welcome-divider"></div>
+
+                    @if (isSwitch)
+                    {
+                        <p>
+                            Giv plads til et nyt perspektiv.
+                            Vælg det tema, du har lyst til at tale om.
+                        </p>
+                    }
+                    else
+                    {
+                        <p>
+                            I har begge haft mulighed for at dele
+                            jeres tanker.
+                            Nu inviterer kunstværket jer til
+                            at reflektere sammen.
+                        </p>
+                    }
+
+                </div>
+
+                <div class="dialog-footer">
+
+                    <button name="move" value="next">
+                        @(isSwitch
+                            ? "Vælg tema →"
+                            : "Se spørgsmålet →")
+                    </button>
+
+                </div>
+
+            </section>
 
             break;
 
@@ -618,22 +846,53 @@
 
         case "finish":
 
-            <div class="hero" aria-hidden="true">◇</div>
+            <section class="transition-screen finish-screen">
 
-            <h1>Tak for jeres samtale</h1>
+                <div class="transition-content">
 
-            <p class="lead">
-                @string.Join(" og ", Model.Names)
-            </p>
+                    <div class="transition-icon"
+                         aria-hidden="true">
+                        ◇
+                    </div>
 
-            <p>
-                Tag samtalen med jer videre, når I udforsker
-                resten af udstillingen.
-            </p>
+                    <p class="eyebrow">
+                        Tal Om Det
+                    </p>
 
-            <button name="move" value="restart">
-                Start forfra
-            </button>
+                    <h1>Tak for jeres samtale</h1>
+
+                    <div class="welcome-divider"></div>
+
+                    <p class="finish-names">
+                        @string.Join(" og ", Model.Names)
+                    </p>
+
+                    <p>
+                        Vi oplever ikke altid verden på samme måde.
+                        Men ved at lytte til hinanden kan vi få
+                        øje på nye perspektiver.
+                    </p>
+
+                    <p>
+                        Tag samtalen med jer videre, når I udforsker
+                        resten af udstillingen.
+                    </p>
+
+                    <span class="finish-museum">
+                        Museum Ovartaci
+                    </span>
+
+                </div>
+
+                <div class="dialog-footer">
+
+                    <button name="move" value="restart">
+                        Start forfra
+                    </button>
+
+                </div>
+
+            </section>
 
             break;
     }
@@ -652,15 +911,25 @@
 
             function validatePlayers() {
 
-                const validA = playerA.value.trim().length > 0;
-                const validB = playerB.value.trim().length > 0;
+                const validA =
+                    playerA.value.trim().length > 0;
+
+                const validB =
+                    playerB.value.trim().length > 0;
 
                 nextButton.disabled = !(validA && validB);
 
             }
 
-            playerA.addEventListener('input', validatePlayers);
-            playerB.addEventListener('input', validatePlayers);
+            playerA.addEventListener(
+                'input',
+                validatePlayers
+            );
+
+            playerB.addEventListener(
+                'input',
+                validatePlayers
+            );
 
             validatePlayers();
 
