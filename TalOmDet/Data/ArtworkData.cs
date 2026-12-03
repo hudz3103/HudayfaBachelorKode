@@ -29,12 +29,12 @@ public static class ArtworkData
 
         new(
             3,
-            "Maleriet",
+            "Håndens arbejde",
             "TALOMDET-03",
             "/images/artwork-3.webp",
-            "Betragt maleriets farver, former og detaljer. Læg mærke til, hvilke tanker og følelser det vækker.",
-            QuestionBank.PaintingThemes,
-            QuestionBank.PaintingShared
+            "Betragt træfiguren og dens mange detaljer. Under lange indlæggelser i psykiatrien kunne håndarbejde give indhold i hverdagen. Kreativitet kan også være en måde at udtrykke tanker og følelser på, når ord ikke slår til.",
+            QuestionBank.HandcraftThemes,
+            QuestionBank.HandcraftShared
         )
     ];
 }

@@ -134,66 +134,66 @@ public static class QuestionBank
     ];
 
     // ========================================
-    // X3 - MALERIET
+    // X3 - HÅNDENS ARBEJDE
     // ========================================
 
-    public static readonly Theme[] PaintingThemes =
+    public static readonly Theme[] HandcraftThemes =
     [
         new(
-            "Følelser og indre verdener",
-            "Tanker og følelser, der kan være svære at sætte ord på",
+            "Kreativitet og selvudtryk",
+            "At udtrykke tanker og følelser uden ord",
             [
-                "Hvilke følelser vækker maleriet i dig?",
+                "Hvorfor kan det nogle gange være lettere at udtrykke sig gennem kreative aktiviteter end gennem ord?",
 
-                "Hvorfor kan nogle følelser være lettere at udtrykke gennem kunst end gennem ord?",
+                "Hvilken betydning kan kreativitet have, når man har svært ved at sætte ord på sine følelser?",
 
-                "Kan kunst hjælpe os med at forstå følelser, vi ikke selv har oplevet?",
+                "Hvad kan et håndlavet kunstværk fortælle om mennesket bag?",
 
-                "Hvorfor kan det være svært at fortælle andre, hvordan man egentlig har det?",
+                "Er der en kreativ aktivitet, hvor du føler, at du kan være dig selv?",
 
-                "Hvordan ville du udtrykke en følelse, hvis du ikke måtte bruge ord?"
+                "Behøver man at forstå et kunstværk for at værdsætte det, som kunstneren udtrykker?"
             ]
         ),
 
         new(
-            "Perspektiver og forskellighed",
-            "Forskellige måder at forstå og opleve verden på",
+            "Fordybelse og velbefindende",
+            "Ro, meningsfulde aktiviteter og mental sundhed",
             [
-                "Hvorfor kan to mennesker opleve det samme kunstværk forskelligt?",
+                "Hvad betyder det for dig at have noget meningsfuldt at beskæftige dig med?",
 
-                "Hvad kan vi lære af mennesker, der oplever verden anderledes end os selv?",
+                "Hvordan kan det at fordybe sig i en aktivitet påvirke vores mentale velbefindende?",
 
-                "Hvorfor kan det være svært at forstå noget, man ikke selv har oplevet?",
+                "Hvilken betydning kan det have at skabe noget med sine egne hænder?",
 
-                "Hvordan kan vi møde andres oplevelser uden straks at bedømme dem?",
+                "Hvilke aktiviteter kan give dig en pause fra hverdagens bekymringer?",
 
-                "Behøver vi at forstå et andet menneskes oplevelse for at respektere den?"
+                "Hvilken betydning tror du, håndarbejde kunne have for mennesker, der var indlagt i længere tid?"
             ]
         ),
 
         new(
-            "Fordomme og accept",
-            "At se mennesket frem for diagnosen",
+            "Evner og anerkendelse",
+            "At se menneskets muligheder frem for dets begrænsninger",
             [
-                "Påvirker kendskabet til en kunstners psykiske sygdom måden, vi vurderer kunsten på?",
+                "Hvad lægger du mærke til ved de evner og den tålmodighed, der ligger bag dette værk?",
 
-                "Hvorfor er psykisk sygdom stadig et svært samtaleemne for mange?",
+                "Hvorfor er det vigtigt at anerkende menneskers evner frem for kun at fokusere på deres udfordringer?",
 
-                "Hvordan kan sproget, vi bruger om psykisk sygdom, påvirke vores syn på andre?",
+                "Hvordan kan det at skabe noget påvirke et menneskes selvopfattelse?",
 
-                "Hvad betyder det at acceptere et menneske, som er anderledes end en selv?",
+                "Påvirker kendskabet til en kunstners psykiske udfordringer måden, vi vurderer personens kunst på?",
 
-                "Hvordan kan kunsten være med til at udfordre fordomme om psykisk sygdom?"
+                "Hvordan kan vi skabe mere plads til, at mennesker med psykiske udfordringer kan udfolde deres evner?"
             ]
         )
     ];
 
-    public static readonly string[] PaintingShared =
+    public static readonly string[] HandcraftShared =
     [
-        "Hvilke forskelle er der mellem jeres fortolkninger af maleriet?",
+        "Hvad kan dette værk fortælle jer om menneskers evner, kreativitet og muligheder, uanset deres psykiske udfordringer?",
 
-        "Har samtalen givet jer et nyt perspektiv på værket?",
+        "Hvordan kan kreative aktiviteter give mennesker mulighed for at udtrykke sig og finde mening i hverdagen?",
 
-        "Hvad kan maleriet lære os om at møde andre menneskers oplevelser med åbenhed?"
+        "Har jeres samtale ændret, hvad I lægger mærke til ved værket eller mennesket bag det?"
     ];
 }
